@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head><meta charset="UTF-8"><title>Admin</title></head>
+<body>
+<h2>Trang Admin</h2>
+<p><b>Họ tên:</b> <span th:text="${fullName}"></span></p>
+<p><b>Mã số SV:</b> <span th:text="${studentId}"></span></p>
+
+<form th:action="@{/logout}" method="post" style="display:inline">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Đăng xuất</button>
+</form>
+<a th:href="@{/courses}">Về danh sách khóa học</a>
+</body>
+</html>
